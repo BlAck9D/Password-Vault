@@ -1,0 +1,5 @@
+__pycache__/
+.git/
+*.pyc
+.env
+vault-export*.json

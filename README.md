@@ -1,43 +1,25 @@
-# Smart Password Security Tool (SPS)
+# Password Vault
 
-This repository contains a Windows-friendly Python CLI.
+This repository keeps two versions of the project side by side.
 
-## Commands
+## Versions
 
-- `sps generate` — generate a strong random password
-- `sps pw` — short alias for `sps generate` in password mode
-- `sps pp` — short alias for `sps generate --passphrase`
-- `sps generate-text` — like `sps generate --format text`
-- `sps generate-json` — like `sps generate --format json`
-- `sps check "<password>"` — strength report + suggestions (offline)
-- `sps breach "<password>"` — breach status using k‑anonymity (network)
-- `sps ip` — show public IP + best-effort geo/ASN enrichment (network)
-- `sps advise "<password>"` — actionable suggestions (offline)
+- `old-cli-version/` - the original Python command-line password vault from the old GitHub repo.
+- `harbor-web-vault/` - the fresh browser-based encrypted archive site with file attachment support.
 
-## Install (dev)
+## Run The Fresh Web Version
 
-```bash
-python -m pip install -e .
+```powershell
+cd harbor-web-vault
+python server.py
 ```
 
-## Usage
+Then open:
 
-```bash
-sps generate
-sps generate --length 24 --no-symbols
-
-sps check "correct horse battery staple"
-sps advise "correct horse battery staple"
-
-sps breach "correct horse battery staple"
-sps ip
-sps ip --enrich
+```text
+http://127.0.0.1:8080
 ```
 
-## Security note
+## Security Note
 
-- **No password logging**: the tool does not print your password back to the terminal.
-- **No password storage**: the tool does not write passwords to disk.
-- **Network calls are explicit**: only `sps breach` and `sps ip` make network requests.
-- **Breach check uses k‑anonymity**: only the first 5 hex characters of the password's SHA‑1 are sent to the range API.
-
+The web vault is local-first. The archive passphrase is never stored. If the passphrase is forgotten, the encrypted archive cannot be recovered; start a new archive from the unlock screen.

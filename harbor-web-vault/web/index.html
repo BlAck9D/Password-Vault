@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e7e5df">
+    <meta name="description" content="A private encrypted archive for passwords, notes, and important files.">
+    <title>Harbor Archive</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section id="unlock-screen" class="unlock-card" aria-labelledby="unlock-title">
+        <div class="seal" aria-hidden="true">H</div>
+        <p class="eyebrow">PRIVATE ARCHIVE / 01</p>
+        <h1 id="unlock-title">The things that matter, kept close.</h1>
+        <p class="subtle">Passwords, private notes, and files are encrypted here before they are placed in this browser.</p>
+        <form id="unlock-form" novalidate>
+          <label for="master-password">Archive passphrase</label>
+          <div class="input-row"><input id="master-password" type="password" autocomplete="current-password" required minlength="12"><button class="icon-button" type="button" data-toggle-password aria-label="Show passphrase">Show</button></div>
+          <p id="new-vault-hint" class="field-hint" hidden>Use a unique passphrase with at least 12 characters. There is no recovery option.</p>
+          <p id="unlock-error" class="error" role="alert" hidden></p>
+          <button id="unlock-submit" class="primary" type="submit">Open archive</button>
+        </form>
+        <button id="reset-archive" class="reset-button" type="button">Start a new archive</button>
+        <p class="fine-print">AES-256-GCM encryption. Your passphrase is not stored or transmitted.</p>
+      </section>
+
+      <section id="vault-screen" class="app" hidden>
+        <aside class="sidebar">
+          <div class="brand"><span class="seal">H</span><span>Harbor<br><small>Archive</small></span></div>
+          <button id="add-item" class="primary">Add secure item <span>+</span></button>
+          <nav aria-label="Archive navigation"><button class="nav-item active"><span>Archive</span><span id="item-count">0</span></button><p class="nav-caption">A personal encrypted space</p></nav>
+          <div class="sidebar-bottom"><button id="export-vault" class="text-button">Download encrypted archive</button><button id="import-vault" class="text-button">Restore encrypted archive</button><input id="import-file" type="file" accept="application/json,.json" hidden><button id="lock-vault" class="text-button danger">Lock archive</button></div>
+        </aside>
+        <section class="content">
+          <header><div><p class="eyebrow">YOUR PRIVATE COLLECTION</p><h1>Archive</h1></div><div class="security-state"><span></span>Key held in memory</div></header>
+          <div class="toolbar"><label class="search"><span>Search</span><input id="search" type="search" placeholder="Find logins, notes, or files" autocomplete="off"></label><button id="generate-password" class="secondary">Password studio</button></div>
+          <div id="empty-state" class="empty-state"><p class="eyebrow">EMPTY, SECURE, READY</p><h2>Make this a place for essentials.</h2><p>Store a login, private note, recovery document, or other important file. Files stay encrypted in this browser.</p><button class="primary" data-add-item>Add your first item</button></div>
+          <div id="item-list" class="item-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="item-dialog"><form id="item-form" method="dialog"><div class="modal-header"><div><p class="eyebrow">ENCRYPTED RECORD</p><h2 id="dialog-title">New secure item</h2></div><button class="close" value="cancel" aria-label="Close">Close</button></div><input id="item-id" type="hidden"><label>Title<input id="item-title" required maxlength="120" autocomplete="off" placeholder="e.g. Passport renewal"></label><div class="two-col"><label>Website<input id="item-url" type="url" maxlength="2048" autocomplete="url" placeholder="https://example.com"></label><label>Username or email<input id="item-username" maxlength="320" autocomplete="username"></label></div><label>Password<div class="input-row"><input id="item-password" type="password" maxlength="1024" autocomplete="new-password"><button class="icon-button" type="button" data-toggle-password aria-label="Show password">Show</button></div></label><label>Private notes<textarea id="item-notes" maxlength="5000" rows="3" autocomplete="off" placeholder="Recovery instructions, document details, or anything important."></textarea></label><div class="attachment-zone"><div><p class="attachment-title">Encrypted files</p><p class="field-hint">Any file type, up to 50 MB each. Files never leave this browser.</p></div><label class="file-picker" for="file-upload">Select files<input id="file-upload" type="file" multiple></label></div><div id="attachment-list" class="attachment-list"></div><p id="form-error" class="error" role="alert" hidden></p><div class="modal-actions"><button id="delete-item" class="text-button danger" type="button" hidden>Delete item</button><span></span><button class="secondary" value="cancel" type="button" data-close>Cancel</button><button class="primary" value="default" type="submit">Encrypt and save</button></div></form></dialog>
+    <dialog id="generator-dialog"><form method="dialog"><div class="modal-header"><div><p class="eyebrow">PASSWORD STUDIO</p><h2>Unique by default.</h2></div><button class="close" value="cancel" aria-label="Close">Close</button></div><label>Length <output id="password-length-output">20</output><input id="password-length" type="range" min="16" max="64" value="20"></label><label class="check"><input id="symbols" type="checkbox" checked> Include symbols</label><div class="generated-password"><code id="generated-password"></code><button id="copy-generated" class="secondary" type="button">Copy</button></div><div class="modal-actions"><span></span><button class="secondary" value="cancel">Close</button><button id="use-generated" class="primary" type="button">Use for new item</button></div></form></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
